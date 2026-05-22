@@ -63,7 +63,7 @@ protSuivi: number = 0;
   
      this.route.params.subscribe(params => {
     this.userId = params['userId'];
-    console.log('userId récupéré:', this.userId); // ← AJOUTE pour débugger
+    console.log('userId récupéré:', this.userId); 
     if (this.userId) {
       this.loadData();
     }
