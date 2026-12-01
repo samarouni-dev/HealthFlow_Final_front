@@ -1,12 +1,12 @@
-# 💚 HealthFlow · Back-end
+# 💚 HealthFlow · Front-end
 
-> **API de HealthFlow : suivi de santé et de bien-être, avec un calcul nutritionnel assisté par IA.**
-> Développée avec Spring Boot et PostgreSQL.
+> **Suivi de santé et de bien-être, avec un calcul nutritionnel assisté par IA.**
+> Interface web de HealthFlow, développée avec Angular.
 
-![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)
-![Gradle](https://img.shields.io/badge/Gradle-02303A?style=for-the-badge&logo=gradle&logoColor=white)
+![Angular](https://img.shields.io/badge/Angular-DD0031?style=for-the-badge&logo=angular&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/API-Spring_Boot-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
-![Angular](https://img.shields.io/badge/Front-Angular-DD0031?style=for-the-badge&logo=angular&logoColor=white)
 
 [Objectif](#-objectif) · [Fonctionnalités](#-fonctionnalités) · [Architecture](#-architecture) · [Technologies](#-technologies-utilisées) · [Installation](#-installation) · [Équipe](#-équipe)
 
@@ -14,7 +14,7 @@
 
 ## 🎯 Objectif
 
-Fournir le **cœur de l'application HealthFlow** : gérer les données de santé, calculer la valeur nutritionnelle des repas grâce à l'IA, et permettre la communication entre utilisateurs, nutritionnistes et coachs sportifs.
+Aider chacun à **suivre sa santé et son bien-être** : saisir ses repas, connaître instantanément leur valeur nutritionnelle, et échanger avec des professionnels (nutritionnistes et coachs sportifs).
 
 ---
 
@@ -22,10 +22,10 @@ Fournir le **cœur de l'application HealthFlow** : gérer les données de santé
 
 | Fonctionnalité | Description |
 |---|---|
-| 🥗 **Calcul nutritionnel par IA** | À partir d'un plat et de sa quantité, retourne les calories, les protéines et les autres valeurs nutritionnelles |
-| 📊 **Suivi santé et bien-être** | Enregistrement et suivi des données de l'utilisateur |
-| 🧑‍⚕️ **Nutritionnistes** | Échanges entre utilisateurs et nutritionnistes |
-| 🏋️ **Coachs sportifs** | Échanges entre utilisateurs et coachs sportifs |
+| 🥗 **Calcul nutritionnel par IA** | On saisit un plat et sa quantité ; l'IA retourne les calories, les protéines et les autres valeurs nutritionnelles |
+| 📊 **Suivi santé et bien-être** | Suivi de son état de santé au quotidien |
+| 🧑‍⚕️ **Nutritionnistes** | Communication directe avec des nutritionnistes |
+| 🏋️ **Coachs sportifs** | Communication directe avec des coachs sportifs |
 
 ---
 
@@ -37,7 +37,7 @@ flowchart LR
     B --> C[(PostgreSQL)]
 ```
 
-L'interface web est dans un autre dépôt : **[HealthFlow_Final_front](https://github.com/samarouni-dev/HealthFlow_Final_front)**.
+Le back-end est dans un autre dépôt : **[HealthFlow_Final_back](https://github.com/samarouni-dev/HealthFlow_Final_back)**.
 
 ---
 
@@ -45,10 +45,10 @@ L'interface web est dans un autre dépôt : **[HealthFlow_Final_front](https://g
 
 | Couche | Technologies |
 |---|---|
-| **Back-end** | Spring Boot · Gradle |
+| **Front-end** | Angular · TypeScript |
+| **Back-end** | Spring Boot (dépôt séparé) |
 | **Base de données** | PostgreSQL |
 | **Intelligence artificielle** | Calcul nutritionnel intégré |
-| **Front-end** | Angular (dépôt séparé) |
 
 ---
 
@@ -56,23 +56,19 @@ L'interface web est dans un autre dépôt : **[HealthFlow_Final_front](https://g
 
 ### Prérequis
 
-- JDK (Java) installé
-- [PostgreSQL](https://www.postgresql.org/) installé, avec une base de données créée pour le projet
+- [Node.js](https://nodejs.org/) et [Angular CLI](https://angular.dev/tools/cli)
+- Le back-end [HealthFlow_Final_back](https://github.com/samarouni-dev/HealthFlow_Final_back) lancé (voir son README)
 
-### Lancer le back-end
-
-```bash
-git clone https://github.com/samarouni-dev/HealthFlow_Final_back.git
-cd HealthFlow_Final_back
-```
-
-Renseignez ensuite la connexion à votre base PostgreSQL (adresse, nom de la base, utilisateur, mot de passe) dans le fichier de configuration de `src/main/resources`, puis lancez :
+### Lancer le front-end
 
 ```bash
-./gradlew bootRun
+git clone https://github.com/samarouni-dev/HealthFlow_Final_front.git
+cd HealthFlow_Final_front
+npm install
+ng serve
 ```
 
-Sous Windows, utilisez `gradlew.bat bootRun`. Par défaut, une application Spring Boot démarre sur **http://localhost:8080**.
+L'application est disponible sur **http://localhost:4200**
 
 ---
 
